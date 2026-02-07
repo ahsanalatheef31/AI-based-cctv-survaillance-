@@ -1,98 +1,159 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { icons } from "@/constants/icons";
+import { images } from "@/constants/images";
+import { useRouter } from "expo-router";
+import React from "react";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Icon from 'react-native-vector-icons/Ionicons';
+export default function App() {
+  const router = useRouter();
 
-export default function HomeScreen() {
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={{ flex: 1, backgroundColor: '#0a0f18ff' }}>
+      <Image source={images.bg} style={{ position: "absolute", width: '100%', marginTop: 0 }} />
+      <ScrollView style={{ flex: 1, paddingHorizontal: 5 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 10, minHeight: "100%" }}>
+        <Image source={icons.logo} style={{ width: 250, height: 250, resizeMode: 'contain', alignSelf: 'center', marginTop: 0, marginHorizontal: "auto" }} />
+        <ScrollView contentContainerStyle={styles.container}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+          <Text style={styles.welcomeText}>Welcome back
+
+          </Text>
+          <Text style={styles.subText}>Monitoring active surveillance...</Text>
+
+
+          <View style={styles.cardContainer}>
+            <View style={styles.card}>
+              <Icon name="videocam-outline" size={30} color="#B499FF" />
+              <Text style={styles.cardTitle}>Live Cameras</Text>
+              <Text style={styles.cardValue}>3 Active</Text>
+            </View>
+
+            <View style={styles.card}>
+              <Icon name="warning-outline" size={30} color="#FF8C8C" />
+              <Text style={styles.cardTitle}>Alerts</Text>
+              <Text style={styles.cardValue}>2 New</Text>
+            </View>
+          </View>
+
+          {/* Device Status */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Device Status</Text>
+            <View style={styles.statusRow}>
+              <View style={styles.statusItem}>
+                <Icon name="wifi-outline" size={22} color="#00FFAB" />
+                <Text style={styles.statusText}>Online</Text>
+              </View>
+              <View style={styles.statusItem}>
+                <Icon name="battery-full-outline" size={22} color="#FFD700" />
+                <Text style={styles.statusText}>Power Stable</Text>
+              </View>
+              <View style={styles.statusItem}>
+                <Icon name="cloud-outline" size={22} color="#87CEFA" />
+                <Text style={styles.statusText}>Cloud Sync</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Quick Actions */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Quick Actions</Text>
+            <View style={styles.quickActions}>
+              <TouchableOpacity style={styles.actionBtn}>
+                <Icon name="notifications-outline" size={24} color="white" />
+                <Text style={styles.actionText}>Alerts</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.actionBtn}>
+                <Icon name="camera-outline" size={24} color="white" />
+                <Text style={styles.actionText}>View Cam</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.actionBtn}>
+                <Icon name="person-outline" size={24} color="white" />
+                <Text style={styles.actionText}>Profile</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
-
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    paddingTop: 0,
+    paddingHorizontal: 20,
+    paddingBottom: 100,
+  },
+  welcomeText: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#B499FF',
+  },
+  subText: {
+    color: '#aaa',
+    marginBottom: 20,
+  },
+  cardContainer: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 25,
+  },
+  card: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 16,
+    padding: 20,
+    width: '48%',
     alignItems: 'center',
-    gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  cardTitle: {
+    color: '#ccc',
+    fontSize: 14,
+    marginTop: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  cardValue: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 4,
+  },
+  section: {
+    marginBottom: 25,
+  },
+  sectionTitle: {
+    color: '#B499FF',
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 10,
+  },
+  statusRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: 'rgba(255,255,255,0.05)',
+    padding: 15,
+    borderRadius: 14,
+  },
+  statusItem: {
+    alignItems: 'center',
+  },
+  statusText: {
+    color: '#fff',
+    fontSize: 12,
+    marginTop: 4,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  actionBtn: {
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    width: '30%',
+    alignItems: 'center',
+    paddingVertical: 15,
+    borderRadius: 14,
+  },
+  actionText: {
+    color: '#fff',
+    marginTop: 6,
+    fontSize: 13,
   },
 });
